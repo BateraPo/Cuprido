@@ -10,6 +10,7 @@ import Chat from "./pages/Chat"
 import RotaPro from "./components/RotaPro"
 import RotaAdmin from "./components/RotaAdmin"
 import RotaPerfil from "./components/RotaPerfil"
+import BotaoTema from "./components/BotaoTema"
 import { useConta } from "./contexts/ContaContext"
 
 function App() {
@@ -31,9 +32,10 @@ function App() {
             {admin && <span className="selo-plano">ADMIN</span>}
           </NavLink>
           {admin && <NavLink to="/novo">Novo usuário</NavLink>}
+          <BotaoTema />
         </nav>
       </header>
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<PessoasPerto />} />
           <Route path="/usuarios/:id" element={<RotaPro><DetalhesUsuario /></RotaPro>} />

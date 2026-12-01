@@ -3,14 +3,17 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import App from "./App"
 import { ContaProvider } from "./contexts/ContaContext"
+import { TemaProvider } from "./contexts/TemaContext"
 import "./App.css"
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <ContaProvider>
-        <App />
-      </ContaProvider>
+      <TemaProvider>
+        <ContaProvider>
+          <App />
+        </ContaProvider>
+      </TemaProvider>
     </BrowserRouter>
   </StrictMode>
 )

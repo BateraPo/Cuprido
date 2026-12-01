@@ -107,6 +107,17 @@ function Descobrir() {
     }, 300)
   }
 
+  function atalhos(e) {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault()
+      escolher("recusar")
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault()
+      escolher("curtir")
+    }
+  }
+
   return (
     <section className="descobrir">
       <h2>Descobrir</h2>
@@ -129,11 +140,12 @@ function Descobrir() {
       {atual !== null && (
         <>
           <CardDescobrir usuario={atual} saindo={saindo} />
-          <div className="botoes-tinder">
-            <button className="botao-redondo recusar" onClick={() => escolher("recusar")} aria-label="Recusar">✕</button>
+          <div className="botoes-tinder" role="group" aria-label="Ações do perfil" onKeyDown={atalhos}>
+            <button className="botao-redondo recusar" onClick={() => escolher("recusar")} aria-label="Recusar" aria-keyshortcuts="ArrowLeft">✕</button>
             <button className="botao-redondo superlike" onClick={() => escolher("super")} disabled={!acessoPro || !superDisponivel} aria-label="Super like">★</button>
-            <button className="botao-redondo curtir" onClick={() => escolher("curtir")} aria-label="Curtir">♥</button>
+            <button className="botao-redondo curtir" onClick={() => escolher("curtir")} aria-label="Curtir" aria-keyshortcuts="ArrowRight">♥</button>
           </div>
+          <p className="atalhos-dica">Com o foco nos botões, use as setas ← para recusar e → para curtir.</p>
           {!acessoPro && <p className="info-super">Super like é exclusivo para PRO. <Link to="/conta">Quero ser PRO</Link></p>}
           {acessoPro && superDisponivel && <p className="info-super">Você tem 1 super like hoje: match na hora!</p>}
           {acessoPro && !superDisponivel && <p className="info-super">Você já usou o super like de hoje. Volta amanhã.</p>}

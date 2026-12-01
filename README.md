@@ -55,9 +55,23 @@ Mostra uma pessoa por vez com foto, nome, idade, bairro, cidade, distância e de
 
 Só dá pra conversar com quem deu match. Se alguém tentar abrir `/chat/id` de uma pessoa sem match, aparece um aviso. As conversas ficam salvas no `localStorage`.
 
-As respostas vêm da API gratuita da Pollinations (`POST https://text.pollinations.ai/openai`), que não precisa de cadastro nem de chave, mas tem limite de requisições por IP. A IA recebe um texto dizendo quem é a pessoa do match (nome, idade, bairro, cargo e universidade) e responde com mensagens românticas em português. Se a API falhar ou estourar o limite, o chat usa respostas românticas prontas (`services/chatService.js`) e avisa na tela.
+**Não existem mais respostas prontas.** Toda mensagem do match vem da IA (`POST https://text.pollinations.ai/openai`, da Pollinations). A IA recebe um texto dizendo quem é a pessoa do match (nome, idade, bairro, cargo e universidade) e as últimas 10 mensagens da conversa.
+
+**Limite da API gratuita:** a Pollinations aceita 1 pedido a cada 30 segundos por IP. O `services/chatService.js` controla isso sozinho: se você mandar outra mensagem antes disso, a tela mostra uma contagem regressiva e envia no momento certo; se a API responder 402/429, ele espera e tenta de novo (até 3 vezes). Se mesmo assim falhar (sem internet, serviço fora do ar, resposta vazia), aparece uma mensagem de erro e o botão **Tentar de novo**. Sua mensagem não se perde.
+
+**Sem espera (opcional):** crie um arquivo `.env` (veja `.env.example`) com `VITE_IA_CHAVE=sk_...` (chave de https://enter.pollinations.ai) e, se quiser, `VITE_IA_MODELO`. Com chave o chat usa `https://gen.pollinations.ai/v1/chat/completions` e não tem intervalo. Tudo que começa com `VITE_` vai para o navegador, então isso serve só para projeto de estudo.
+
+**Formulário:** campo controlado com validação (não pode ser vazio, mínimo 2 e máximo 300 caracteres, com contador). O envio é um POST para a IA. A tela mostra os estados de aguardando, digitando, sucesso e erro.
 
 As mensagens e o primeiro nome de quem usa o app são enviados para a Pollinations. E-mail, telefone e outros dados não são enviados.
+
+## Modo claro e escuro
+
+O botão no menu alterna o tema. A escolha fica salva no `localStorage` e, na primeira visita, segue a preferência do sistema. As cores ficam em variáveis CSS no começo do `App.css` (`:root` e `:root[data-tema="escuro"]`). O estado fica em `contexts/TemaContext.jsx`.
+
+## Uso sem mouse
+
+Tudo funciona pelo teclado: link "Ir para o conteúdo", menu, botão de tema, formulários (Enter envia), chat e modal de match (Tab fica preso dentro dele, Esc fecha e o foco volta para onde estava). No Descobrir, com o foco nos botões, as setas ← recusam e → curtem.
 
 ## Meu perfil
 
@@ -77,8 +91,8 @@ Depois é só abrir o endereço que aparecer no terminal (normalmente http://loc
 ```
 src/
   pages/        PessoasPerto, DetalhesUsuario, NovoUsuario, EditarUsuario, Descobrir, Chat, MeuPerfil, Conta
-  components/   CardUsuario, CardDescobrir, Busca, FiltrosDescobrir, ModalMatch, FormUsuario, FormPerfil, Campo, Mensagem, Carregando, RotaPro, RotaAdmin, RotaPerfil
-  contexts/     ContaContext.jsx
+  components/   CardUsuario, CardDescobrir, Busca, FiltrosDescobrir, ModalMatch, FormUsuario, FormPerfil, Campo, Mensagem, BotaoTema, Carregando, RotaPro, RotaAdmin, RotaPerfil
+  contexts/     ContaContext.jsx, TemaContext.jsx
   services/     usuariosService.js, imagensService.js, perfilService.js, extrasService.js, matchService.js, chatService.js
   App.jsx       rotas e menu
 ```
